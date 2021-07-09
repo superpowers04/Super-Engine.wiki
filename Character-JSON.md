@@ -29,7 +29,7 @@ This is the schema for animations
  | fps | Int | The frames per second this animation should be played at |
  | loop | Bool | If this animation should be looped |
  | indices | Array of Integers | The frames this animation will have in order, not needed unless you want specific frames to be used |
- | ifstate | [character ifstate](/Character-ifstates) | The animation name from the XML |
+ | ifstate | [character ifstate](../Character-ifstates) | The animation name from the XML |
  | oneshot | Bool | If the animation should be forced, Will disable loop if enabled. **Should only be used for custom/timed character animations** |
  | song | String | The song to lock this animation to, if unmet then animation won't be processed |
  | char_side | Integer | Only play on a specific side, 0 = BF, 1 = Dad, 2 = GF, if unmet then animation won't be processed |
