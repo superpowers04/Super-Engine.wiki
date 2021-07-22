@@ -19,6 +19,8 @@ This explains the character JSON schema. This is almost completely backwards com
  | cam_pos(CHAR SIDE) | [Float, Float] | The camera positionfor the slot specified, Used if you want to stay compatible with Funkin Multi or if you don't want to change the char position( Replace CHARSIDE with the side your character's on ) |
  | flip | Bool | Allow the character to flip, enabled by default for every character except for GF, copies cloned character if not provided |
  | flip_notes | Bool | Whether to flip left/right when on the right, true by default **0.0.3+** |
+ | offset_flip | Bool | Flips the offsets on the left, 0/not specififed = off completely, 1 = use player2, 2 = flip left, 3 = flip right **0.1.2+** |
+
 
 [Click here to find an example charjson](https://github.com/superpowers04/FunkinBattleRoyale-Mod/blob/master/example_mods/characters/BF-FaceAnim/config.json)
 
