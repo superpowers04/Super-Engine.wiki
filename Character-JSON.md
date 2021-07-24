@@ -44,4 +44,4 @@ This is the schema for animations
  | ------ | ------- | ------- |
  | anim | string | The animation to edit |
  | player1 | [Float, Float] | Offsets for this animation (Offsets for player 1 on Funkin Multi) |
- | player2(Unused) | [Float, Float] | Offsets for player 2 |
+ | player2 | [Float, Float] | Offsets for player 2 |
