@@ -60,8 +60,8 @@ This is the schema for animations
  | stage | String | You can use this if you want to lock the animation to a specific stage, if unmet then Asset File will be skipped |
 
 # Tags provided by default game
-windy - limo
-inside - stage,mall,mallevil
-outside - philly,limo,school
-spooky - halloween
-indoors(I'm dumb) - halloween
+windy - limo <br>
+inside - stage,mall,mallevil <br>
+outside - philly,limo,school <br>
+spooky - halloween <br>
+indoors(I'm dumb) - halloween <br>
