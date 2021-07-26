@@ -61,7 +61,6 @@ This is the schema for animations
 
 # Tags provided by default game
 windy - limo <br>
-inside - stage,mall,mallevil <br>
+inside - stage,mall,mallevil (halloween in 0.2.1+, I'm dumb) <br>
 outside - philly,limo,school <br>
 spooky - halloween <br>
-indoors(I'm dumb) - halloween <br>
