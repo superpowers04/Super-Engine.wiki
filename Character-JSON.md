@@ -58,3 +58,10 @@ This is the schema for animations
  | song | String | The song to lock this animation to, if unmet then Asset File will be skipped |
  | char_side | Integer | Only play on a specific side, 0 = BF, 1 = Dad, 2 = GF, if unmet then Asset File will be skipped |
  | stage | String | You can use this if you want to lock the animation to a specific stage, if unmet then Asset File will be skipped |
+
+# Tags provided by default game
+windy - limo
+inside - stage,mall,mallevil
+outside - philly,limo,school
+spooky - halloween
+indoors(I'm dumb) - halloween
