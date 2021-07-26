@@ -1,6 +1,5 @@
 This explains the character JSON schema. This is almost completely backwards compatible with Funkin Multi 3.2. <br>
 Char_Pos is a FNFBR alternative to common_stage_offsets <br>
- In most cases, charSide will be 0=BF,1=Dad,2=GF as of 0.2.0
  | Field | Type | Description | 
  | ----- | ---- | ----------- | 
  | clone | String | Copies the offsets of a character and a few interactions, disable it by removing this line or leaving it blank | 
