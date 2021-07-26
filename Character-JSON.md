@@ -1,4 +1,6 @@
-This explains the character JSON schema. This is almost completely backwards compatible with Funkin Multi 3.2.
+This explains the character JSON schema. This is almost completely backwards compatible with Funkin Multi 3.2. 
+Char_Pos is a FNFBR alternative to common_stage_offsets
+> In most cases, charSide will be 0=BF,1=Dad,2=GF as of 0.2.0
  | Field | Type | Description | 
  | ----- | ---- | ----------- | 
  | clone | String | Copies the offsets of a character and a few interactions, disable it by removing this line or leaving it blank | 
@@ -10,17 +12,17 @@ This explains the character JSON schema. This is almost completely backwards com
  | alt_anims | Bool | Whether to use alt animations(Unused, latest FNFBR will automatically use them if provided) | 
  | flip_x | Bool | Flips X axis from the sprite, useful for Boyfriend/Pico/Tankman clones | 
  | spirit_trail | Bool | Enables Spirit's visual effect | 
- | animations | [Array of animations](#animations) | Animations for the character |
- | animations_offsets | [Array of animation offsets](#Animation_offsets) | Per animation offsets |
- | common_stage_offset | [Int, Int, Int(Unused), Int(Unused)] | Your character's offset ingame on common stages as Player 1 and 2 |
+ | animations | [Array of animations](#animations) | Animations for the character, bottom most will get priority |
+ | animations_offsets | [Array of animation offsets](#Animation offsets) | Per animation offsets, Adds to existing offsets if any exist |
+ | common_stage_offset | [Float, Float, Float, Float] | Your character's offset ingame on common stages as Player 1 and 2 |
  | char_pos | [Float, Float] | Your character's position, Used if you want to stay compatible with Funkin Multi or if you don't want to change the camera position |
  | cam_pos | [Float, Float] | The camera position, Used if you want to stay compatible with Funkin Multi or if you don't want to change the char position |
- | char_pos(CHAR SIDE) | [Float, Float] | Your character's position for the slot specified, Used if you want to stay compatible with Funkin Multi or if you don't want to change the camera position( Replace CHARSIDE with the side your character's on ) |
- | cam_pos(CHAR SIDE) | [Float, Float] | The camera positionfor the slot specified, Used if you want to stay compatible with Funkin Multi or if you don't want to change the char position( Replace CHARSIDE with the side your character's on ) |
+ | char_pos(CHAR SIDE) | [Float, Float] | Your character's position for the slot specified, Used if you want to stay compatible with Funkin Multi or if you don't want to change the camera position( Replace CHARSIDE with the side your character's on, 1=BF,2=Dad,3=GF as of 0.2.0 ) |
+ | cam_pos(CHAR SIDE) | [Float, Float] | The camera positionfor the slot specified, Used if you want to stay compatible with Funkin Multi or if you don't want to change the char position( Replace CHARSIDE with the side your character's on, 1=BF,2=Dad,3=GF as of 0.2.0 ) |
  | flip | Bool | Allow the character to flip, enabled by default for every character except for GF, copies cloned character if not provided |
  | flip_notes | Bool | Whether to flip left/right when on the right, true by default **0.0.3+** |
  | offset_flip | Bool | Flips the offsets on the left, 0/not specififed = off completely, 1 = use player2, 2 = flip left, 3 = flip right **0.1.2+** |
-
+ | asset_files | [Array of asset files](#Asset File) | Allows the character to switch pngs,xmls,animations and animation offsets **0.2.0+** |
 
 [Click here to find an example charjson](https://github.com/superpowers04/FunkinBattleRoyale-Mod/blob/master/example_mods/characters/BF-FaceAnim/config.json)
 
@@ -39,9 +41,21 @@ This is the schema for animations
  | char_side | Integer | Only play on a specific side, 0 = BF, 1 = Dad, 2 = GF, if unmet then animation won't be processed |
  | stage | String | You can use this if you want to lock the animation to a specific stage, if unmet then animation won't be processed |
 
-# Animation_offsets
+# Animation offsets
  | Field | Type | Description | 
  | ------ | ------- | ------- |
  | anim | string | The animation to edit |
  | player1 | [Float, Float] | Offsets for this animation (Offsets for player 1 on Funkin Multi) |
  | player2 | [Float, Float] | Offsets for player 2 |
+# Asset File
+**0.2.0+**
+ | Field | Type | Description | 
+ | ------ | ------- | ------- |
+ | png | string | The path to the png, Relative to to the character folder, eg "skins/bfCar.png" |
+ | xml | string | The path to the xml, Relative to to the character folder, eg "skins/bfCar.xml" |
+ | animations | [Array of animations](#animations) | Animations for the character |
+ | animations_offsets | [Array of animation offsets](#Animation offsets) | Per animation offsets |
+ | tags | Array of strings | The tags to check for, the Asset file with the most matched tags will get chosen |
+ | song | String | The song to lock this animation to, if unmet then Asset File will be skipped |
+ | char_side | Integer | Only play on a specific side, 0 = BF, 1 = Dad, 2 = GF, if unmet then Asset File will be skipped |
+ | stage | String | You can use this if you want to lock the animation to a specific stage, if unmet then Asset File will be skipped |
