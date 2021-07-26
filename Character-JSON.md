@@ -50,10 +50,10 @@ This is the schema for animations
 **0.2.0+**
  | Field | Type | Description | 
  | ------ | ------- | ------- |
- | png | string | The path to the png, Relative to to the character folder, eg "skins/bfCar.png" |
- | xml | string | The path to the xml, Relative to to the character folder, eg "skins/bfCar.xml" |
- | animations | [Array of animations](#animations) | Animations for the character |
- | animations_offsets | [Array of animation offsets](#Animation_offsets) | Per animation offsets |
+ | png | string | The path to the png, Relative to to the character folder, eg "skins/bfCar.png" *(optional) |
+ | xml | string | The path to the xml, Relative to to the character folder, eg "skins/bfCar.xml" *(optional, will just use default XML, useful for Skins ) |
+ | animations | [Array of animations](#animations) | Animations for the character *(optional) |
+ | animations_offsets | [Array of animation offsets](#Animation_offsets) | Per animation offsets *(optional) |
  | tags | Array of strings | The tags to check for, the Asset file with the most matched tags will get chosen |
  | song | String | The song to lock this animation to, if unmet then Asset File will be skipped |
  | char_side | Integer | Only play on a specific side, 0 = BF, 1 = Dad, 2 = GF, if unmet then Asset File will be skipped |
