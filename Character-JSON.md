@@ -13,7 +13,7 @@ Char_Pos is a FNFBR alternative to common_stage_offsets <br>
  | spirit_trail | Bool | Enables Spirit's visual effect | 
  | animations | [Array of animations](#animations) | Animations for the character, bottom most will get priority |
  | animations_offsets | [Array of animation offsets](#Animation_offsets) | Per animation offsets, Adds to existing offsets if any exist |
- | common_stage_offset | [Float, Float, Float, Float] | Your character's offset ingame on common stages as Player 1 and 2 |
+ | common_stage_offset | [Float, Float, Float, Float] | Your character's offset ingame on common stages as Player 1 and 2, due to a bug: more Y = higher, more X = More to the left. Unlike Multi where it's the opposite |
  | char_pos | [Float, Float] | Your character's position, Used if you want to stay compatible with Funkin Multi or if you don't want to change the camera position |
  | cam_pos | [Float, Float] | The camera position, Used if you want to stay compatible with Funkin Multi or if you don't want to change the char position |
  | char_pos(CHAR SIDE) | [Float, Float] | Your character's position for the slot specified, Used if you want to stay compatible with Funkin Multi or if you don't want to change the camera position( Replace CHARSIDE with the side your character's on, 1=BF,2=Dad,3=GF as of 0.2.0 ) |
