@@ -44,8 +44,9 @@ This is the schema for animations
  | Field | Type | Description | 
  | ------ | ------- | ------- |
  | anim | string | The animation to edit |
- | player1 | [Float, Float] | Offsets for this animation (Offsets for player 1 on Funkin Multi) |
- | player2 | [Float, Float] | Offsets for player 2 |
+ | player1 | [Float, Float] | Offsets for this animation (Offsets for player 1/BF on Offset_flip=1 and Funkin Multi) |
+ | player2 | [Float, Float] | Offsets for player 2/Dad |
+ | player3 | [Float, Float] | Offsets for player 3/GF |
 # Asset_File
 **0.2.0+**
  | Field | Type | Description | 
