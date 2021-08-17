@@ -1,0 +1,1 @@
+- as of 4.0, you can load custom hitsounds by putting a hitsound.ogg file in your mods folder
