@@ -11,3 +11,5 @@
 - Night theme is active from 22(10 PM) to 6(6 AM) - Fresh Chill Mix or mods/title-night.ogg
 ### Custom Note additions
 - You can load custom bad/hit Notes by putting a skin with -bad before the extension. Loading the normal version of the notes will also load the bad/hit versions.
+# 0.4.1
+- By adding a 4th number to a note, you can control if that note is a hurt arrow or not, 0/unspecified = no, 1 = yes. For example [213291,2,0,**1**],
