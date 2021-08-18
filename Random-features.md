@@ -5,3 +5,5 @@
 - Regular theme is from 11(11 AM) to 18(6 PM) - Gettin' Freaky or mods/title-day.ogg
 - Evening theme is from 18(6 PM) to 22(10 PM) - Give a Lil Bit Back or mods/title-evening.ogg
 - Night theme is active from 22(10 PM) to 6(6 AM) - Fresh Chill Mix or mods/title-night.ogg
+<br>
+- You can load custom bad/hit Notes by putting a skin with -bad before the extension. Loading the normal version of the notes will also load the bad/hit versions
