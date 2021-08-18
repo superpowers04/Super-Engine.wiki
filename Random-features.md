@@ -1,3 +1,7 @@
+# 0.3.X-
+### Custom Notes
+- You can add custom note skins by renaming the skin xml and png to the skin name, and then dropping them in mods/noteassets. 
+
 # 0.4.0
 - You can load custom hitsounds by putting a hitsound.ogg file in your mods folder
 ### Title screen music times and their respective songs. These use your system time:
@@ -5,5 +9,5 @@
 - Regular theme is from 11(11 AM) to 18(6 PM) - Gettin' Freaky or mods/title-day.ogg
 - Evening theme is from 18(6 PM) to 22(10 PM) - Give a Lil Bit Back or mods/title-evening.ogg
 - Night theme is active from 22(10 PM) to 6(6 AM) - Fresh Chill Mix or mods/title-night.ogg
-<br>
-- You can load custom bad/hit Notes by putting a skin with -bad before the extension. Loading the normal version of the notes will also load the bad/hit versions
+### Custom Note additions
+- You can load custom bad/hit Notes by putting a skin with -bad before the extension. Loading the normal version of the notes will also load the bad/hit versions.
