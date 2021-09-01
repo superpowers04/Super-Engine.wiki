@@ -14,7 +14,7 @@
 # 0.4.1
 - By adding a 4th number to a note, you can control if that note is a hurt arrow or not, 0/unspecified = no, 1 = yes. For example [213291,2,0,**1**]
 # 0.4.3
-- You can adjust note parameters like their health gain/loss with noteMetadata, you have to include all parameters. Default:
+- You can adjust note parameters like their health gain/loss with noteMetadata in the song's chart, you have to include all parameters. Default:
 ```json
 "noteMetadata": {
 	"badnoteHealth" : -0.24,
