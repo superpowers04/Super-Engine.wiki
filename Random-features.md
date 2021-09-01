@@ -12,4 +12,15 @@
 ### Custom Note additions
 - You can load custom bad/hit Notes by putting a skin with -bad before the extension. Loading the normal version of the notes will also load the bad/hit versions.
 # 0.4.1
-- By adding a 4th number to a note, you can control if that note is a hurt arrow or not, 0/unspecified = no, 1 = yes. For example [213291,2,0,**1**],
+- By adding a 4th number to a note, you can control if that note is a hurt arrow or not, 0/unspecified = no, 1 = yes. For example [213291,2,0,**1**]
+# 0.4.3
+- You can adjust note parameters like their health gain/loss with noteMetadata, you have to include all parameters. Default:
+```json
+"noteMetadata": {
+	"badnoteHealth" : -0.24,
+	"badnoteScore" : -990,
+	"missScore" : -10,
+	"missHealth" : -0.04,
+	"tooLateHealth" : 0.075
+}
+```
