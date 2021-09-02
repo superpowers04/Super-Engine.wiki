@@ -21,6 +21,6 @@
 	"badnoteScore" : -990,
 	"missScore" : -10,
 	"missHealth" : -0.04,
-	"tooLateHealth" : 0.075
+	"tooLateHealth" : -0.075
 }
 ```
