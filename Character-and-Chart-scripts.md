@@ -19,8 +19,8 @@ All methods contain a reference to playState as the first argument<br>
 - `update (elapsed)`<br>
 - `beatHit ()`<br>
 - `stepHit ()`<br>
-- `noteHit/noteHitDad (char,note)` Called when a note is hit<br> 
-- `noteCreate (note,rawNote)` Called on note creation, can be used to make custom notes with note.type. rawNote is the rawJson note the game processes<br>
+- `noteHit/noteHitDad (char,note)` - Called when a note is hit<br> 
+- `noteCreate (note,rawNote)` - Called on note creation, can be used to make custom notes with note.type. rawNote is the rawJson note the game processes<br>
 
 For unknown reasons, characters cannot be modified/accessed through playState.CHAR, You have to use:
 - `charGet(charId:Int,field:String)`, charId is the character's ID, field is the field to access, `charGet(0,"curCharacter")` would return BF's character name
