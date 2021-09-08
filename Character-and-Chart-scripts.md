@@ -8,6 +8,7 @@ All methods contain a reference to the character as the first argument<br>
 - `new ()`<br>
 - `update (elapsed)`<br>
 - `playAnim (animName)`<br>
+- `noteHit (char,note)` Called when a note is hit by the character<br> 
 
 # Song methods:
 All methods contain a reference to playState as the first argument<br>
@@ -18,6 +19,8 @@ All methods contain a reference to playState as the first argument<br>
 - `update (elapsed)`<br>
 - `beatHit ()`<br>
 - `stepHit ()`<br>
+- `noteHit/noteHitDad (char,note)` Called when a note is hit<br> 
+- `noteCreate (note,rawNote)` Called on note creation, can be used to make custom notes with note.type. rawNote is the rawJson note the game processes<br>
 
 For unknown reasons, characters cannot be modified/accessed through playState.CHAR, You have to use:
 - `charGet(charId:Int,field:String)`, charId is the character's ID, field is the field to access, `charGet(0,"curCharacter")` would return BF's character name
@@ -33,3 +36,5 @@ Available methods:<br>
 - `BRtools.playSound(PATH, VOLUME)` - Plays a sound, example: `BRtools.playSound("sounds/Alarm.ogg",1);`
 - `BRtools.cacheSound(PATH)`,`BRtools.cacheSprite(PATH)` - loads a sound/sprite into memory. Example `BRtools.cacheSprite("sprites/spacebar");`
 
+- `BRtools.loadSparrowFrames(PATH)` - Loads and returns a FlxAtlasFrames object, can be used to replace the frames of an object if desired <br>
+Example: `OBJECT.frames = BRtools.loadSparrowFrames("sprites/object")`
