@@ -23,6 +23,7 @@ For unknown reasons, characters cannot be modified/accessed through playState.CH
 - `charGet(charId:Int,field:String)`, charId is the character's ID, field is the field to access, `charGet(0,"curCharacter")` would return BF's character name
 - `charGet(charId:Int, field:String, value:Dynamic)`, charId is the character's ID, field is the field to access, Value is the what to set it to.
 - `charAnim(charId:Int,anim:String)`, charId is the character's ID, anim is the animation to play.<br>
+
 For charId: 0=BF,1=Opponent,2=GF
 
 # BRtools
