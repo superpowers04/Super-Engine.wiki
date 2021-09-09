@@ -1,5 +1,10 @@
 As of **0.5.0**, you will be able to provide a script with characters or charts. You can use these scripts to add custom features and such to the game while only having it effect one song.
 To add a script, you just put a script.hscript in the character or song's folder
+
+# What is HScript:
+HScript allows the game to run haxe code while the game is running, apart from being dynamicly typed(Not requiring you to specify types), it's really close to Haxe, which itself is a bit like JS syntax if you're used to it.<br> You can find more about [hscript here](https://lib.haxe.org/p/hscript/), [Haxe here](https://haxe.org/) and [haxeFlixel here](https://haxeflixel.com).<br> Most Flixel classes are exposed to song and character hscripts. Many things should hopefully be easy to port from hardcoded to BR HScript.
+
+
 # Character methods:
 All methods contain a reference to the character as the first argument<br>
 - `startSong ()`<br>
@@ -8,7 +13,8 @@ All methods contain a reference to the character as the first argument<br>
 - `new ()`<br>
 - `update (elapsed)`<br>
 - `playAnim (animName)`<br>
-- `noteHit (char,note)` Called when a note is hit by the character<br> 
+- `noteHitSelf (char,note)` Called when a note is hit by the character<br> 
+- `noteHitOpponent (char,note)` Called when a note is hit by the opponent<br> 
 
 # Song methods:
 All methods contain a reference to playState as the first argument<br>
