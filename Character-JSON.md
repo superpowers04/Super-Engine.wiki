@@ -22,6 +22,7 @@ Char_Pos is a FNFBR alternative to common_stage_offsets <br>
  | flip_notes | Bool | Whether to flip left/right when on the right, true by default **0.0.3+** |
  | offset_flip | Bool | Flips the offsets on the left, 0/not specififed = off completely, 1 = use player2, 2 = flip left, 3 = flip right **0.1.2+** |
  | asset_files | [Array of asset files](#Asset_File) | Allows the character to switch pngs,xmls,animations and animation offsets **0.2.0+** |
+ | color | [R,G,B] | Allows the character to have a custom health bar color **0.5.1+** |
 
 [Click here to find an example charjson](https://github.com/superpowers04/FunkinBattleRoyale-Mod/blob/master/example_mods/characters/BF-FaceAnim/config.json)
 
