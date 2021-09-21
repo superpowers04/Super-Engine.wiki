@@ -24,3 +24,5 @@
 	"tooLateHealth" : -0.075
 }
 ```
+# 0.5.2-1
+- You can now use a custom font for text that uses vcr.ttf by putting a font.ttf in your mods folder
