@@ -62,7 +62,7 @@ All methods contain a reference to playState as the first argument<br>
 | `stepHit ()` | Called when a step is hit |
 |`strumNoteAdd (Note,Player)` | Called when a strumNote is added. Player is 0.5.1+, True is if it's player strumline, false is not |
 | `noteHit/noteHitDad (char,note)` | Called when a note is hit |
-| `noteCreate (note,rawNote)` | Called on note creation, can be used to make custom notes with note.type. rawNote is the rawJson note the game processes |
+| `noteCreate (note,rawNote)` | Called on note creation, can be used to make custom notes with note.type. rawNote is the rawJson note the game processes called before the texture is loaded |
 
 For unknown reasons, Characters have to be accessed using PlayState.CHAR(0.5.1+), however you can use these if you want easier access:
 | Method | Description|
@@ -81,6 +81,5 @@ Available methods:<br>
 | `BRtools.loadSparrowSprite(x, y, PATH, ANIMATION, LOOP, FPS)` | Loads a xml and png, <br>example: `spacebarthing = BRtools.loadSparrowSprite(0,0,"sprites/spacebar","spacepress",true);` |
 | `BRtools.playSound(PATH, VOLUME)` | Plays a sound, example: `BRtools.playSound("sounds/Alarm.ogg",1);` |
 | `BRtools.cacheSound(PATH)`,`BRtools.cacheSprite(PATH)` | loads a sound/sprite into memory. Example `BRtools.cacheSprite("sprites/spacebar");` |
-
 | `BRtools.loadSparrowFrames(PATH)` | Loads and returns a FlxAtlasFrames object, can be used to replace the frames of an object if desired <br>
 Example: `OBJECT.frames = BRtools.loadSparrowFrames("sprites/object")` |
