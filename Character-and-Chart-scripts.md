@@ -81,5 +81,5 @@ Available methods:<br>
 | `BRtools.loadSparrowSprite(x, y, PATH, ANIMATION, LOOP, FPS)` | Loads a xml and png, <br>example: `spacebarthing = BRtools.loadSparrowSprite(0,0,"sprites/spacebar","spacepress",true);` |
 | `BRtools.playSound(PATH, VOLUME)` | Plays a sound, example: `BRtools.playSound("sounds/Alarm.ogg",1);` |
 | `BRtools.cacheSound(PATH)`,`BRtools.cacheSprite(PATH)` | loads a sound/sprite into memory. Example `BRtools.cacheSprite("sprites/spacebar");` |
-| `BRtools.loadSparrowFrames(PATH)` | Loads and returns a FlxAtlasFrames object, can be used to replace the frames of an object if desired <br>
+| `BRtools.loadSparrowFrames(PATH)` | Loads and returns a FlxAtlasFrames object, can be used to replace the frames of an object if desired.
 Example: `OBJECT.frames = BRtools.loadSparrowFrames("sprites/object")` |
