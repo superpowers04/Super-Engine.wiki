@@ -109,11 +109,11 @@ You can use BRtools to load sprites and play sounds without having to worry abou
 Available methods:<br>
 | Method | Description|
 |------------------|---------|
-| `BRtools.loadSparrowSprite(x, y, PATH, ANIMATION, LOOP, FPS)` | Loads a xml and png, <br>example: `spacebarthing = BRtools.loadSparrowSprite(0,0,"sprites/spacebar","spacepress",true);` |
-| `BRtools.playSound(PATH, VOLUME)` | Plays a sound, example: `BRtools.playSound("sounds/Alarm.ogg",1);` |
-| `BRtools.cacheSound(PATH)`,`BRtools.cacheSprite(PATH)` | loads a sound/sprite into memory. Example `BRtools.cacheSprite("sprites/spacebar");` |
-| `BRtools.loadSparrowFrames(PATH)` | Loads and returns a FlxAtlasFrames object, can be used to replace the frames of an object if desired.<br>Example: `OBJECT.frames = BRtools.loadSparrowFrames("sprites/object")` |
-| BRTools.getPath(path : string) | (**0.6.0+**) Returns the hscript's path with the path provided concatenated | 
-| BRTools.loadGraphic(path : string) | (**0.6.0+**) Returns a FlxGraphic | 
-| BRTools.loadText(path : string) | (**0.6.0+**) Returns a string containing the file's contents | 
-| BRTools.unloadSprite/Sound/Text/Xml (path : string) | (**0.6.0+**) Removes object from the objects array | 
+| BRtools.loadSparrowSprite (x, y, PATH, ANIMATION, LOOP, FPS)` | Loads a xml and png, <br>example: `spacebarthing = BRtools.loadSparrowSprite(0,0,"sprites/spacebar","spacepress",true);` |
+| BRtools.playSound (PATH, VOLUME) | Plays a sound, example: `BRtools.playSound("sounds/Alarm.ogg",1);` |
+| BRtools.cacheSound/Sprite (PATH) | loads a sound/sprite into memory. Example `BRtools.cacheSprite("sprites/spacebar");` |
+| BRtools.loadSparrowFrames (PATH) | Loads and returns a FlxAtlasFrames object, can be used to replace the frames of an object if desired.<br>Example: `OBJECT.frames = BRtools.loadSparrowFrames("sprites/object")` |
+| BRTools.getPath (PATH) | (**0.6.0+**) Returns the hscript's path with the path provided concatenated | 
+| BRTools.loadGraphic (PATH) | (**0.6.0+**) Returns a FlxGraphic | 
+| BRTools.loadText (PATH) | (**0.6.0+**) Returns a string containing the file's contents | 
+| BRTools.unloadSprite/Sound/Text/Xml (PATH) | (**0.6.0+**) Removes object from the objects array | 
