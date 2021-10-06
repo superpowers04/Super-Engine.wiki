@@ -1,3 +1,6 @@
+
+
+
 # Scripting:
 As of **0.5.0**, you can provide a script with characters or charts. You can use scripts to add custom features and such to the game while only having it effect one song.
 To add a script, you just put a script.hscript in the character or song's folder
@@ -14,6 +17,11 @@ Game:
 - Character
 - debug - If the game is in debug mode or not
 - makeRangeArray - Alias for numberArray(max:Int, ?min = 0), Makes array filled with numbers(?)
+- Alphabet (0.6.0+)
+- Note (0.6.0+)
+- EmptyCharacter (0.6.0+)
+- HealthIcon (0.6.0+)
+
 
 
 Haxe:
@@ -35,41 +43,64 @@ Flixel:
 - [FlxSprite](https://api.haxeflixel.com/flixel/FlxSprite.html)
 - [FlxAnimation](https://api.haxeflixel.com/flixel/animation/FlxAnimation.html)
 - [FlxBaseAnimation](https://api.haxeflixel.com/flixel/animation/FlxBaseAnimation.html)
+- [FlxBackdrop](https://api.haxeflixel.com/flixel/addons/display/FlxBackdrop.html) (0.6.0+)
+- [FlxTypedGroup](https://api.haxeflixel.com/flixel/group/FlxTypedGroup.html) (0.6.0+)
+- [FlxPoint](https://api.haxeflixel.com/flixel/math/FlxPoint.html) (0.6.0+)
+- [FlxAtlasFrames](https://api.haxeflixel.com/flixel/graphics/frames/FlxAtlasFrames.html) (0.6.0+)
+- [FlxTrail](https://api.haxeflixel.com/flixel/addons/effects/FlxTrail.html) (0.6.0+)
+
 
 
 # Character methods:
 All methods contain a reference to the character as the first argument<br>
 | Method | Description|
 |------------------|---------|
-| `startSong ()` | Called when the song starts | 
-| `endSong ()` | Called when the song ends |
-| `initScript ()` | Called when script is initialised |
-| `update (elapsed)` | Called every update |
-| `playAnim (animName)` | Called when an animation is about to be played |
-| `noteHitSelf (char,note)` | Called when a note is hit by the character |
-| `noteHitOpponent (char,note)` | Called when a note is hit by the opponent |
+| startSong () | Called when the song starts | 
+| endSong () | Called when the song ends |
+| initScript () | Called when script is initialised |
+| update (elapsed) | Called every update |
+| playAnim (animName) | Called when an animation is about to be played |
+| noteHitSelf (char,note) | Called when a note is hit by the character |
+| noteHitOpponent (char,note) | Called when a note is hit by the opponent |
+| addChars() | (**0.6.0+**) Called after BF is added |
+| addDad() | (**0.6.0+**) Called after opponent is added |
+| addGF() | (**0.6.0+**) Called after GF is added |
+| addUI() | (**0.6.0+**) Called after UI is added |
+| strumNoteLoad (arrow,charID) | (**0.6.0+**) Called when a strumNote is loading, can be used to replace textures |
+| strumNoteAdd (arrow,charID) | (**0.6.0+**) Called when a strumNote is added |
+| noteCreate (note,rawNote) | (**0.6.0+**) Called on note creation, can be used to make custom notes with note.type. rawNote is the rawJson note the game processes, this is called before any textures are loaded |
+| noteAdd (note,rawNote) | (**0.6.0+**) Called after the note is finished loading |
 
-# Song methods:
+# Song/Stage methods:
 All methods contain a reference to playState as the first argument<br>
 | Method | Description|
 |------------------|---------|
-| `startSong ()` | Called when the song starts | 
-| `generateSong ()` | Called when the song is done being generated | 
-| `endSong ()` | Called when the song ends |
-| `initScript ()` | Called when script is initialised |
-| `update (elapsed)` | Called every update |
-| `beatHit ()` | Called when a beat is hit |
-| `stepHit ()` | Called when a step is hit |
-|`strumNoteAdd (Note,Player)` | Called when a strumNote is added. Player is 0.5.1+, True is if it's player strumline, false is not |
-| `noteHit/noteHitDad (char,note)` | Called when a note is hit |
-| `noteCreate (note,rawNote)` | Called on note creation, can be used to make custom notes with note.type. rawNote is the rawJson note the game processes called before the texture is loaded |
+| startSong () | Called when the song starts | 
+| generateSong () | Called when the song is done being generated | 
+| endSong () | Called when the song ends |
+| initScript () | Called when script is initialised |
+| update (elapsed) | Called every update |
+| beatHit () | Called when a beat is hit |
+| stepHit () | Called when a step is hit |
+| strumNoteAdd (Note,Player) | Called when a strumNote is added. Player is 0.5.1+, True is if it's player strumline, false is not |
+| noteHit/noteHitDad (char,note) | Called when a note is hit |
+| noteCreate (note,rawNote) | Called on note creation, can be used to make custom notes with note.type. rawNote is the rawJson note the game processes called before the texture is loaded |
+| addChars () | (**0.6.0+**) Called after BF is added |
+| addDad () | (**0.6.0+**) Called after opponent is added |
+| addGF () | (**0.6.0+**) Called after GF is added |
+| addUI () | (**0.6.0+**) Called after UI is added |
+| playAnim (anim,char) | (**0.6.0+**) Called when a character plays an animation, char is the character that played this animation |
+| noteAdd (note,rawNote) | (**0.6.0+**) Called after the note is finished loading |
+| afterStage () | (**0.6.0+**) Called after the stage is loaded, **Only for the stage hscript**. |
 
-For unknown reasons, Characters have to be accessed using PlayState.CHAR(0.5.1+), however you can use these if you want easier access:
+
+
+Characters have to be accessed using PlayState.CHAR(0.5.1+), however you can use these if you want easier access:
 | Method | Description|
 |------------------|---------|
-| `charGet(charId:Int,field:String)` | charId is the character's ID, field is the field to access, `charGet(0,"curCharacter")` would return BF's character name |
-| `charGet(charId:Int, field:String, value:Dynamic)` | charId is the character's ID, field is the field to access, Value is the what to set it to |
-| `charAnim(charId:Int,anim:String)` | charId is the character's ID, anim is the animation to play |
+| charGet(charId:Int,field:String) | charId is the character's ID, field is the field to access, `charGet(0,"curCharacter")` would return BF's character name |
+| charGet(charId:Int, field:String, value:Dynamic) | charId is the character's ID, field is the field to access, Value is the what to set it to |
+| charAnim(charId:Int,anim:String) | charId is the character's ID, anim is the animation to play |
 
 For charId: 0=BF,1=Opponent,2=GF
 
@@ -82,3 +113,7 @@ Available methods:<br>
 | `BRtools.playSound(PATH, VOLUME)` | Plays a sound, example: `BRtools.playSound("sounds/Alarm.ogg",1);` |
 | `BRtools.cacheSound(PATH)`,`BRtools.cacheSprite(PATH)` | loads a sound/sprite into memory. Example `BRtools.cacheSprite("sprites/spacebar");` |
 | `BRtools.loadSparrowFrames(PATH)` | Loads and returns a FlxAtlasFrames object, can be used to replace the frames of an object if desired.<br>Example: `OBJECT.frames = BRtools.loadSparrowFrames("sprites/object")` |
+| BRTools.getPath(path : string) | (**0.6.0+**) Returns the hscript's path with the path provided concatenated | 
+| BRTools.loadGraphic(path : string) | (**0.6.0+**) Returns a FlxGraphic | 
+| BRTools.loadText(path : string) | (**0.6.0+**) Returns a string containing the file's contents | 
+| BRTools.unloadSprite/Sound/Text/Xml (path : string) | (**0.6.0+**) Removes object from the objects array | 
