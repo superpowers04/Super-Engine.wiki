@@ -67,6 +67,8 @@ All methods contain a reference to the character as the first argument<br>
 | strumNoteAdd (arrow,charID) | (**0.6.0+**) Called when a strumNote is added |
 | noteCreate (note,rawNote) | (**0.6.0+**) Called on note creation, can be used to make custom notes with note.type. rawNote is the rawJson note the game processes, this is called before any textures are loaded |
 | noteAdd (note,rawNote) | (**0.6.0+**) Called after the note is finished loading |
+| keyShit (pressArray, holdArray)| (**0.6.1+**) Called when keyShit is called |
+| keyShitAfter (pressArray, holdArray, hitArray)| (**0.6.1+**) Called after the notes are hit in keyshit, hitArray is a array of the presses corrasponding to the notes hit |
 
 # Song/Stage methods:
 All methods contain a reference to playState as the first argument<br>
@@ -89,6 +91,8 @@ All methods contain a reference to playState as the first argument<br>
 | playAnim (anim,char) | (**0.6.0+**) Called when a character plays an animation, char is the character that played this animation |
 | noteAdd (note,rawNote) | (**0.6.0+**) Called after the note is finished loading |
 | afterStage () | (**0.6.0+**) Called after the stage is loaded, **Only for the stage hscript**. |
+| keyShit (pressArray, holdArray)| (**0.6.1+**) Called when keyShit is called |
+| keyShitAfter (pressArray, holdArray, hitArray)| (**0.6.1+**) Called after the notes are hit in keyshit, hitArray is a array of the presses corrasponding to the notes hit |
 
 
 
