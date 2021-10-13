@@ -110,6 +110,7 @@ You can use BRtools to load sprites and play sounds without having to worry abou
 Available methods:<br>
 | Method | Arguments | Description|
 |--------|-----------|------------|
+| BRtools.loadFlxSprite | (x, y, PATH) | Loads a png and returns a FlxSprite, example: <br>`spacebarthing = BRtools.loadFlxSprite(0,0,"sprites/spacebar");` |
 | BRtools.loadSparrowSprite | (x, y, PATH, ANIMATION, LOOP, FPS) | Loads a xml and png, example: <br>`spacebarthing = BRtools.loadSparrowSprite(0,0,"sprites/spacebar","spacepress",true);` |
 | BRtools.playSound | (PATH, VOLUME) | Plays a sound, example: `BRtools.playSound("sounds/Alarm.ogg",1);` |
 | BRtools.cacheSound/Sprite | (PATH) | loads a sound/sprite into memory. Example `BRtools.cacheSprite("sprites/spacebar");` |
