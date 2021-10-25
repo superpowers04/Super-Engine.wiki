@@ -25,6 +25,8 @@ Haxe:
 - [Std](https://api.haxeflixel.com/Std.html)
 - [Reflect](https://api.haxeflixel.com/Reflect.html)
 - [StringTools](https://api.haxeflixel.com/StringTools.html)
+- [Math](https://api.haxeflixel.com/Math.html) (0.7.1+)
+- [Json](https://api.haxe.org/haxe/Json.html) (0.7.1+)
  
 Flixel:
 
@@ -93,6 +95,9 @@ All methods contain a reference to playState as the first argument<br>
 | afterStage () | (**0.6.0+**) Called after the stage is loaded, **Only for the stage hscript**. |
 | keyShit (pressArray, holdArray)| (**0.6.1+**) Called when keyShit is called |
 | keyShitAfter (pressArray, holdArray, hitArray)| (**0.6.1+**) Called after the notes are hit in keyshit, hitArray is a array of the presses corrasponding to the notes hit |
+| startCountdownFirst () | (**0.7.1+**) Called after the camera is centered but before the arrows are added and the countdown. Use playCountdown to control the countdown manually, make sure to use playstate.startCountdown() to start the countdown  |
+| startCountdown () | (**0.7.1+**) Called right before the timer for the countdown is started |
+| startTimerStep (loopCount) | (**0.7.1+**) Called every on every step in the timer |
 
 
 
