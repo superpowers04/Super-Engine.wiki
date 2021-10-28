@@ -26,3 +26,7 @@
 ```
 # 0.5.2-1
 - You can now use a custom font for text that uses vcr.ttf by putting a font.ttf in your mods folder
+# 0.8.0
+- Note type's are now dynamic
+- Note.info is a array of dynamics
+- Note.miss and note.hit are note-specific functions that handle animations and can be replaced
