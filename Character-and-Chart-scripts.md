@@ -85,7 +85,8 @@ All methods contain a reference to playState as the first argument<br>
 | stepHit () | Called when a step is hit |
 | strumNoteAdd (Note,Player) | Called when a strumNote is added. Player is 0.5.1+, True is if it's player strumline, false is not |
 | noteHit/noteHitDad (char,note) | Called when a note is hit |
-| noteMiss (char,note) | Called when a note is missed or the player misses |
+| noteMiss (char,note) | Called when the player misses with a note(0.8.0- Runs it whenever the player misses) |
+| miss (char,direction) | (**0.8.1+**) Called when the player misses without a notes |
 | noteCreate (note,rawNote) | Called on note creation, can be used to make custom notes with note.type. rawNote is the rawJson note the game processes called before the texture is loaded |
 | addChars () | (**0.6.0+**) Called after BF is added |
 | addDad () | (**0.6.0+**) Called after opponent is added |
