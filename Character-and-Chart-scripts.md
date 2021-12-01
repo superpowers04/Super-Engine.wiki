@@ -9,24 +9,31 @@ HScript allows the game to run haxe code while the game is running, apart from b
 # Classes exposed to HScript:
 
 Game:
-- PlayState (0.5.1+)
 - TitleState
 - Character
 - debug - If the game is in debug mode or not
 - makeRangeArray - Alias for numberArray(max:Int, ?min = 0), Makes array filled with numbers(?)
-- Alphabet (0.6.0+)
-- Note (0.6.0+)
-- EmptyCharacter (0.6.0+)
-- HealthIcon (0.6.0+)
-
+=**(0.5.1+)**
+- PlayState 
+=**(0.6.0+)**
+- Alphabet 
+- Note
+- EmptyCharacter
+- HealthIcon
+=**(0.10.0+)**
+- FinishSubState
+- SESettings (The game's options)
+- Global (Global variables for scripts to share between eachother, Reset every song)
+- Version (The version of the game)
 
 
 Haxe:
 - [Std](https://api.haxeflixel.com/Std.html)
 - [Reflect](https://api.haxeflixel.com/Reflect.html)
 - [StringTools](https://api.haxeflixel.com/StringTools.html)
-- [Math](https://api.haxeflixel.com/Math.html) (0.7.1+)
-- [Json](https://api.haxe.org/haxe/Json.html) (0.7.1+)
+=**(0.7.1+)**
+- [Math](https://api.haxeflixel.com/Math.html)
+- [Json](https://api.haxe.org/haxe/Json.html) 
  
 Flixel:
 
@@ -42,13 +49,16 @@ Flixel:
 - [FlxSprite](https://api.haxeflixel.com/flixel/FlxSprite.html)
 - [FlxAnimation](https://api.haxeflixel.com/flixel/animation/FlxAnimation.html)
 - [FlxBaseAnimation](https://api.haxeflixel.com/flixel/animation/FlxBaseAnimation.html)
-- [FlxBackdrop](https://api.haxeflixel.com/flixel/addons/display/FlxBackdrop.html) (0.6.0+)
-- [FlxTypedGroup](https://api.haxeflixel.com/flixel/group/FlxTypedGroup.html) (0.6.0+)
-- [FlxPoint](https://api.haxeflixel.com/flixel/math/FlxPoint.html) (0.6.0+)
-- [FlxAtlasFrames](https://api.haxeflixel.com/flixel/graphics/frames/FlxAtlasFrames.html) (0.6.0+)
-- [FlxTrail](https://api.haxeflixel.com/flixel/addons/effects/FlxTrail.html) (0.6.0+)
-
-
+=**(0.6.0+)**
+- [FlxBackdrop](https://api.haxeflixel.com/flixel/addons/display/FlxBackdrop.html) 
+- [FlxTypedGroup](https://api.haxeflixel.com/flixel/group/FlxTypedGroup.html)
+- [FlxPoint](https://api.haxeflixel.com/flixel/math/FlxPoint.html)
+- [FlxAtlasFrames](https://api.haxeflixel.com/flixel/graphics/frames/FlxAtlasFrames.html)
+- [FlxTrail](https://api.haxeflixel.com/flixel/addons/effects/FlxTrail.html)
+=**(0.10.0+)**
+- [FlxText](https://api.haxeflixel.com/flixel/text/FlxText.html)
+- [FlxCamera](https://api.haxeflixel.com/flixel/FlxCamera.html)
+- [FlxMath](https://api.haxeflixel.com/flixel/math/FlxMath.html)(Recreated without using inlines)
 
 # Character methods:
 All methods contain a reference to the character as the first argument<br>
@@ -85,22 +95,30 @@ All methods contain a reference to playState as the first argument<br>
 | stepHit () | Called when a step is hit |
 | strumNoteAdd (Note,Player) | Called when a strumNote is added. Player is 0.5.1+, True is if it's player strumline, false is not |
 | noteHit/noteHitDad (char,note) | Called when a note is hit |
-| noteMiss (char,note) | Called when the player misses with a note(0.8.0- Runs it whenever the player misses) |
-| miss (char,direction) | (**0.8.1+**) Called when the player misses without a notes |
+| noteMiss (char,note) | Called when the player misses with a note **(0.8.0 and below: Runs it whenever the player misses)** |
 | noteCreate (note,rawNote) | Called on note creation, can be used to make custom notes with note.type. rawNote is the rawJson note the game processes called before the texture is loaded |
-| addChars () | (**0.6.0+**) Called after BF is added |
-| addDad () | (**0.6.0+**) Called after opponent is added |
-| addGF () | (**0.6.0+**) Called after GF is added |
-| addUI () | (**0.6.0+**) Called after UI is added |
-| playAnim (anim,char) | (**0.6.0+**) Called when a character plays an animation, char is the character that played this animation |
-| noteAdd (note,rawNote) | (**0.6.0+**) Called after the note is finished loading |
-| afterStage () | (**0.6.0+**) Called after the stage is loaded, **Only for the stage hscript**. |
-| keyShit (pressArray, holdArray)| (**0.6.1+**) Called when keyShit is called |
-| keyShitAfter (pressArray, holdArray, hitArray)| (**0.6.1+**) Called after the notes are hit in keyshit, hitArray is a array of the presses corrasponding to the notes hit |
-| startCountdownFirst () | (**0.7.1+**) Called after the camera is centered but before the arrows are added and the countdown. Use playCountdown to control the countdown manually, make sure to use playstate.startCountdown() to start the countdown  |
-| startCountdown () | (**0.7.1+**) Called right before the timer for the countdown is started |
-| startTimerStep (loopCount) | (**0.7.1+**) Called every on every step in the timer |
-
+| (**0.6.0**) | Below are methods available after this version |
+| addChars () | Called after BF is added |
+| addDad () | Called after opponent is added |
+| addGF () | Called after GF is added |
+| addUI () | Called after UI is added |
+| playAnim (anim,char) | Called when a character plays an animation, char is the character that played this animation |
+| noteAdd (note,rawNote) | Called after the note is finished loading |
+| afterStage () | Called after the stage is loaded, **Only for the stage hscript**. |
+| (**0.6.1**) | Below are methods available after this version |
+| keyShit (pressArray, holdArray)| Called when keyShit is called |
+| keyShitAfter (pressArray, holdArray, hitArray)| Called after the notes are hit in keyshit, hitArray is a array of the presses corrasponding to the notes hit |
+| (**0.7.1**) | Below are methods available after this version |
+| startCountdownFirst () | Called after the camera is centered but before the arrows are added and the countdown. Use playCountdown to control the countdown manually, make sure to use playstate.startCountdown() to start the countdown  |
+| startCountdown () | Called right before the timer for the countdown is started |
+| startTimerStep (loopCount) | Called every on every step in the timer |
+| (**0.8.1**) | Below are methods available after this version |
+| miss (char,direction) |  Called when the player misses without a notes |
+| (**0.10.0**) | Below are methods available after this version |
+| pauseCreate (this/Pause Menu) | Called when the pause menu is created |
+| pause (this/Pause Menu) | Called after the pause menu is created |
+| pauseUpdate (this/Pause Menu) | Called every update inside of the pause menu |
+| pauseResume (this/Pause Menu) | Called when the pause menu starts the countdown to the game |
 
 
 Characters have to be accessed using PlayState.CHAR(0.5.1+), however you can use these if you want easier access:
@@ -122,7 +140,8 @@ Available methods:<br>
 | BRtools.playSound | (PATH, VOLUME) | Plays a sound, example: `BRtools.playSound("sounds/Alarm.ogg",1);` |
 | BRtools.cacheSound/Sprite | (PATH) | loads a sound/sprite into memory. Example `BRtools.cacheSprite("sprites/spacebar.png");` |
 | BRtools.loadSparrowFrames | (PATH) | Loads and returns a FlxAtlasFrames object, can be used to replace the frames of an object if desired.<br>Example: `OBJECT.frames = BRtools.loadSparrowFrames("sprites/object")` |
-| BRTools.getPath | (PATH) | (**0.6.0+**) Returns the hscript's path with the path provided concatenated | 
-| BRTools.loadGraphic | (PATH) | (**0.6.0+**) Returns a FlxGraphic | 
-| BRTools.loadText | (PATH) | (**0.6.0+**) Returns a string containing the file's contents | 
-| BRTools.unloadSprite/Sound/Text/Xml | (PATH) | (**0.6.0+**) Removes object from the objects array | 
+| (**0.6.0**) | Below are methods available after this version |
+| BRTools.getPath | (PATH) | Returns the hscript's path with the path provided concatenated | 
+| BRTools.loadGraphic | (PATH) | Returns a FlxGraphic | 
+| BRTools.loadText | (PATH) | Returns a string containing the file's contents | 
+| BRTools.unloadSprite/Sound/Text/Xml | (PATH) | Removes object from the objects array | 
