@@ -14,18 +14,18 @@ Game:
 - debug - If the game is in debug mode or not
 - makeRangeArray - Alias for numberArray(max:Int, ?min = 0), Makes array filled with numbers(?)
 
-<br>=**(0.5.1+)**
+<br>​ =**(0.5.1+)**
 
 - PlayState 
 
-<br>=**(0.6.0+)**
+<br>​ =**(0.6.0+)**
 
 - Alphabet 
 - Note
 - EmptyCharacter
 - HealthIcon
 
-<br>=**(0.10.0+)**
+<br>​ =**(0.10.0+)**
 
 - FinishSubState
 - SESettings (The game's options)
@@ -38,7 +38,7 @@ Haxe:
 - [Reflect](https://api.haxeflixel.com/Reflect.html)
 - [StringTools](https://api.haxeflixel.com/StringTools.html)
 
-<br>=**(0.7.1+)**
+<br>​ =**(0.7.1+)**
 
 - [Math](https://api.haxeflixel.com/Math.html)
 - [Json](https://api.haxe.org/haxe/Json.html) 
@@ -58,7 +58,7 @@ Flixel:
 - [FlxAnimation](https://api.haxeflixel.com/flixel/animation/FlxAnimation.html)
 - [FlxBaseAnimation](https://api.haxeflixel.com/flixel/animation/FlxBaseAnimation.html)
 
-<br>=**(0.6.0+)**
+<br>​ =**(0.6.0+)**
 
 - [FlxBackdrop](https://api.haxeflixel.com/flixel/addons/display/FlxBackdrop.html) 
 - [FlxTypedGroup](https://api.haxeflixel.com/flixel/group/FlxTypedGroup.html)
@@ -66,7 +66,7 @@ Flixel:
 - [FlxAtlasFrames](https://api.haxeflixel.com/flixel/graphics/frames/FlxAtlasFrames.html)
 - [FlxTrail](https://api.haxeflixel.com/flixel/addons/effects/FlxTrail.html)
 
-<br>=**(0.10.0+)**
+<br>​ =**(0.10.0+)**
 
 - [FlxText](https://api.haxeflixel.com/flixel/text/FlxText.html)
 - [FlxCamera](https://api.haxeflixel.com/flixel/FlxCamera.html)
