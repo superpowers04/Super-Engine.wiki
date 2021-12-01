@@ -13,14 +13,20 @@ Game:
 - Character
 - debug - If the game is in debug mode or not
 - makeRangeArray - Alias for numberArray(max:Int, ?min = 0), Makes array filled with numbers(?)
+
 <br>=**(0.5.1+)**
+
 - PlayState 
+
 <br>=**(0.6.0+)**
+
 - Alphabet 
 - Note
 - EmptyCharacter
 - HealthIcon
+
 <br>=**(0.10.0+)**
+
 - FinishSubState
 - SESettings (The game's options)
 - Global (Global variables for scripts to share between eachother, Reset every song)
@@ -31,7 +37,9 @@ Haxe:
 - [Std](https://api.haxeflixel.com/Std.html)
 - [Reflect](https://api.haxeflixel.com/Reflect.html)
 - [StringTools](https://api.haxeflixel.com/StringTools.html)
+
 <br>=**(0.7.1+)**
+
 - [Math](https://api.haxeflixel.com/Math.html)
 - [Json](https://api.haxe.org/haxe/Json.html) 
  
@@ -49,13 +57,17 @@ Flixel:
 - [FlxSprite](https://api.haxeflixel.com/flixel/FlxSprite.html)
 - [FlxAnimation](https://api.haxeflixel.com/flixel/animation/FlxAnimation.html)
 - [FlxBaseAnimation](https://api.haxeflixel.com/flixel/animation/FlxBaseAnimation.html)
+
 <br>=**(0.6.0+)**
+
 - [FlxBackdrop](https://api.haxeflixel.com/flixel/addons/display/FlxBackdrop.html) 
 - [FlxTypedGroup](https://api.haxeflixel.com/flixel/group/FlxTypedGroup.html)
 - [FlxPoint](https://api.haxeflixel.com/flixel/math/FlxPoint.html)
 - [FlxAtlasFrames](https://api.haxeflixel.com/flixel/graphics/frames/FlxAtlasFrames.html)
 - [FlxTrail](https://api.haxeflixel.com/flixel/addons/effects/FlxTrail.html)
+
 <br>=**(0.10.0+)**
+
 - [FlxText](https://api.haxeflixel.com/flixel/text/FlxText.html)
 - [FlxCamera](https://api.haxeflixel.com/flixel/FlxCamera.html)
 - [FlxMath](https://api.haxeflixel.com/flixel/math/FlxMath.html)(Recreated without using inlines)
@@ -71,16 +83,18 @@ All methods contain a reference to the character as the first argument<br>
 | playAnim (animName) | Called when an animation is about to be played |
 | noteHitSelf (char,note) | Called when a note is hit by the character |
 | noteHitOpponent (char,note) | Called when a note is hit by the opponent |
-| addChars() | (**0.6.0+**) Called after BF is added |
-| addDad() | (**0.6.0+**) Called after opponent is added |
-| addGF() | (**0.6.0+**) Called after GF is added |
-| addUI() | (**0.6.0+**) Called after UI is added |
-| strumNoteLoad (arrow,charID) | (**0.6.0+**) Called when a strumNote is loading, can be used to replace textures |
-| strumNoteAdd (arrow,charID) | (**0.6.0+**) Called when a strumNote is added |
-| noteCreate (note,rawNote) | (**0.6.0+**) Called on note creation, can be used to make custom notes with note.type. rawNote is the rawJson note the game processes, this is called before any textures are loaded |
-| noteAdd (note,rawNote) | (**0.6.0+**) Called after the note is finished loading |
-| keyShit (pressArray, holdArray)| (**0.6.1+**) Called when keyShit is called |
-| keyShitAfter (pressArray, holdArray, hitArray)| (**0.6.1+**) Called after the notes are hit in keyshit, hitArray is a array of the presses corrasponding to the notes hit |
+| (**0.6.0**) | Below are methods available after this version |
+| addChars() | Called after BF is added |
+| addDad() | Called after opponent is added |
+| addGF() | Called after GF is added |
+| addUI() | Called after UI is added |
+| strumNoteLoad (arrow,charID) | Called when a strumNote is loading, can be used to replace textures |
+| strumNoteAdd (arrow,charID) | Called when a strumNote is added |
+| noteCreate (note,rawNote) | Called on note creation, can be used to make custom notes with note.type. rawNote is the rawJson note the game processes, this is called before any textures are loaded |
+| noteAdd (note,rawNote) | Called after the note is finished loading |
+| (**0.6.1**) | Below are methods available after this version |
+| keyShit (pressArray, holdArray)| Called when keyShit is called |
+| keyShitAfter (pressArray, holdArray, hitArray)| Called after the notes are hit in keyshit, hitArray is a array of the presses corrasponding to the notes hit |
 
 # Song/Stage methods:
 All methods contain a reference to playState as the first argument<br>
