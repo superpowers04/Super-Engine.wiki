@@ -95,6 +95,9 @@ All methods contain a reference to the character as the first argument<br>
 | (**0.6.1**) | Below are methods available after this version |
 | keyShit (pressArray, holdArray)| Called when keyShit is called |
 | keyShitAfter (pressArray, holdArray, hitArray)| Called after the notes are hit in keyshit, hitArray is a array of the presses corrasponding to the notes hit |
+| (**0.10.0**) | Below are methods available after this version |
+| stepHit (curStep) | Called when every step |
+| beatHit (curBeat) | Called when every beat |
 
 # Song/Stage methods:
 All methods contain a reference to playState as the first argument<br>
