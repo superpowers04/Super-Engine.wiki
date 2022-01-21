@@ -1,5 +1,6 @@
 # Scripting:
 As of **0.5.0**, you can provide a script with characters or charts. You can use scripts to add custom features and such to the game while only having it effect one song.
+As of **0.9.0**, scripts can be stored in their own folders inside of mods/scripts and can provide custom options(See [Arrow Options](https://cdn.discordapp.com/attachments/908215636352716831/916629405147742228/Arrow_Options.zip) for a config example) 
 To add a script, you just put a script.hscript in the character or song's folder
 
 
@@ -36,12 +37,16 @@ Game:
 Haxe:
 - [Std](https://api.haxeflixel.com/Std.html)
 - [Reflect](https://api.haxeflixel.com/Reflect.html)
-- [StringTools](https://api.haxeflixel.com/StringTools.html)
+
 
 <br>​ =**(0.7.1+)**
 
 - [Math](https://api.haxeflixel.com/Math.html)
 - [Json](https://api.haxe.org/haxe/Json.html) 
+
+<br>​ =**(0.11+)**
+
+- [StringTools](https://api.haxeflixel.com/StringTools.html)
  
 Flixel:
 
@@ -72,6 +77,12 @@ Flixel:
 - [FlxCamera](https://api.haxeflixel.com/flixel/FlxCamera.html)
 - [FlxMath](https://api.haxeflixel.com/flixel/math/FlxMath.html)(Recreated without using inlines)
 
+<br>​ =**(0.11+)**
+
+- [Type](https://api.haxe.org/Type.html)
+- [FlxAxes](https://api.haxeflixel.com/flixel/util/FlxAxes.html)
+- [File](https://api.haxe.org/sys/io/File.html)/[FileSystem](https://api.haxe.org/sys/FileSystem.html) (Combined)
+
 # Character methods:
 All methods contain a reference to the character as the first argument<br>
 | Method | Description|
@@ -83,7 +94,7 @@ All methods contain a reference to the character as the first argument<br>
 | playAnim (animName) | Called when an animation is about to be played |
 | noteHitSelf (char,note) | Called when a note is hit by the character |
 | noteHitOpponent (char,note) | Called when a note is hit by the opponent |
-| (**0.6.0**) | Below are methods available after this version |
+| (**0.6.0**) ---------------------| Below are methods available after this version |
 | addChars() | Called after BF is added |
 | addDad() | Called after opponent is added |
 | addGF() | Called after GF is added |
@@ -92,10 +103,10 @@ All methods contain a reference to the character as the first argument<br>
 | strumNoteAdd (arrow,charID) | Called when a strumNote is added |
 | noteCreate (note,rawNote) | Called on note creation, can be used to make custom notes with note.type. rawNote is the rawJson note the game processes, this is called before any textures are loaded |
 | noteAdd (note,rawNote) | Called after the note is finished loading |
-| (**0.6.1**) | Below are methods available after this version |
+| (**0.6.1**) ---------------------| Below are methods available after this version |
 | keyShit (pressArray, holdArray)| Called when keyShit is called |
 | keyShitAfter (pressArray, holdArray, hitArray)| Called after the notes are hit in keyshit, hitArray is a array of the presses corrasponding to the notes hit |
-| (**0.10.0**) | Below are methods available after this version |
+| (**0.10.0**) --------------------| Below are methods available after this version |
 | stepHit (curStep) | Called when every step |
 | beatHit (curBeat) | Called when every beat |
 
@@ -114,7 +125,7 @@ All methods contain a reference to playState as the first argument<br>
 | noteHit/noteHitDad (char,note) | Called when a note is hit |
 | noteMiss (char,note) | Called when the player misses with a note **(0.8.0 and below: Runs it whenever the player misses)** |
 | noteCreate (note,rawNote) | Called on note creation, can be used to make custom notes with note.type. rawNote is the rawJson note the game processes called before the texture is loaded |
-| (**0.6.0**) | Below are methods available after this version |
+| (**0.6.0**) ---------------------| Below are methods available after this version |
 | addChars () | Called after BF is added |
 | addDad () | Called after opponent is added |
 | addGF () | Called after GF is added |
@@ -122,16 +133,16 @@ All methods contain a reference to playState as the first argument<br>
 | playAnim (anim,char) | Called when a character plays an animation, char is the character that played this animation |
 | noteAdd (note,rawNote) | Called after the note is finished loading |
 | afterStage () | Called after the stage is loaded, **Only for the stage hscript**. |
-| (**0.6.1**) | Below are methods available after this version |
+| (**0.6.1**) ---------------------| Below are methods available after this version |
 | keyShit (pressArray, holdArray)| Called when keyShit is called |
 | keyShitAfter (pressArray, holdArray, hitArray)| Called after the notes are hit in keyshit, hitArray is a array of the presses corrasponding to the notes hit |
-| (**0.7.1**) | Below are methods available after this version |
+| (**0.7.1**) ---------------------| Below are methods available after this version |
 | startCountdownFirst () | Called after the camera is centered but before the arrows are added and the countdown. Use playCountdown to control the countdown manually, make sure to use playstate.startCountdown() to start the countdown  |
 | startCountdown () | Called right before the timer for the countdown is started |
 | startTimerStep (loopCount) | Called every on every step in the timer |
-| (**0.8.1**) | Below are methods available after this version |
+| (**0.8.1**) ---------------------| Below are methods available after this version |
 | miss (char,direction) |  Called when the player misses without a notes |
-| (**0.10.0**) | Below are methods available after this version |
+| (**0.10.0**) ---------------------| Below are methods available after this version |
 | pauseCreate (this/Pause Menu) | Called when the pause menu is created |
 | pause (this/Pause Menu) | Called after the pause menu is created |
 | pauseUpdate (this/Pause Menu) | Called every update inside of the pause menu |
@@ -157,8 +168,10 @@ Available methods:<br>
 | BRtools.playSound | (PATH, VOLUME) | Plays a sound, example: `BRtools.playSound("sounds/Alarm.ogg",1);` |
 | BRtools.cacheSound/Sprite | (PATH) | loads a sound/sprite into memory. Example `BRtools.cacheSprite("sprites/spacebar.png");` |
 | BRtools.loadSparrowFrames | (PATH) | Loads and returns a FlxAtlasFrames object, can be used to replace the frames of an object if desired.<br>Example: `OBJECT.frames = BRtools.loadSparrowFrames("sprites/object")` |
-| (**0.6.0**) | Below are methods available after this version |
+| (**0.6.0**) --------------| Below are methods available after this version |
 | BRTools.getPath | (PATH) | Returns the hscript's path with the path provided concatenated | 
 | BRTools.loadGraphic | (PATH) | Returns a FlxGraphic | 
 | BRTools.loadText | (PATH) | Returns a string containing the file's contents | 
-| BRTools.unloadSprite/Sound/Text/Xml | (PATH) | Removes object from the objects array | 
+| BRTools.unloadSprite/Sound/Text/Xml | (PATH) | Removes object from the objects array |
+| (**0.11.0**) -------------| Below are methods available after this version |
+| BRtools.loadSound | (PATH) | Loads and returns a Sound object, example: `BRtools.loadSound("sounds/Alarm.ogg");` |
