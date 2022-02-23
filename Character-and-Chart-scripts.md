@@ -147,7 +147,10 @@ All methods contain a reference to playState as the first argument<br>
 | pause (this/Pause Menu) | Called after the pause menu is created |
 | pauseUpdate (this/Pause Menu) | Called every update inside of the pause menu |
 | pauseResume (this/Pause Menu) | Called when the pause menu starts the countdown to the game |
-
+| (**0.11.0**) ---------------------| Below are methods available after this version |
+| susHit (note) | Called when a note is held on SE Input |
+| susHitDad (note) | Called when a note is held by the opponent on SE Input |
+| updateAfter (elapsed) | Called at the end of the update function |
 
 Characters have to be accessed using PlayState.CHAR(0.5.1+), however you can use these if you want easier access:
 | Method | Arguments | Description|
@@ -173,5 +176,7 @@ Available methods:<br>
 | BRTools.loadGraphic | (PATH) | Returns a FlxGraphic | 
 | BRTools.loadText | (PATH) | Returns a string containing the file's contents | 
 | BRTools.unloadSprite/Sound/Text/Xml | (PATH) | Removes object from the objects array |
+| (**0.9.0**) -------------| Below are methods available after this version |
+| BRtools.getSetting | (OptionName) | Returns a option's value if your script has a populated options.json |
 | (**0.11.0**) -------------| Below are methods available after this version |
 | BRtools.loadSound | (PATH) | Loads and returns a Sound object, example: `BRtools.loadSound("sounds/Alarm.ogg");` |
